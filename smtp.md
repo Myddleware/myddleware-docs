@@ -1,3 +1,6 @@
-# Email notifications configuration
+# Email notifications
 
-For detailed instructions on configuring email notifications (SMTP, Gmail, Sendmail, Brevo/Sendinblue), please refer to the [SMTP Management section](admin_tasks.md?id=smtp-management) in the Administration Tasks page.
+Two steps are needed to receive emails from Myddleware:
+
+1. Configure how the emails are sent: see [SMTP Management](admin_tasks.md?id=smtp-management).
+2. Schedule the [notification task](cron_jobs.md?id=notifications), to receive the statistics and the alerts.

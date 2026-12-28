@@ -1,593 +1,382 @@
-# Available Myddleware connectors
+# Connector credentials
 
-Each connector will require a different set of credentials for Myddleware to be able to link your applications together.
-This page aims to give you some guidance on how to obtain your credentials depending on the app you intend to connect to Myddleware.
+This page explains, for each application, which data Myddleware can read or send, and where to find the credentials to enter in the connector. To create the connector, see [Basic usage](basic_usage.md?id=create-a-connector).
 
-!> Disclaimer: some of these connectors are currently under scrutiny / maintenance due to the fact that when an app provider decides to
-update their webservice, Myddleware code needs to be updated to reflect these changes too. If you detect any errors or missing information, please do not hesitate
-to let us know by raising an issue on our [GitHub Issues forum](https://github.com/Myddleware/myddleware/issues).
+?> Create a dedicated user or key for Myddleware in your applications, with access only to the data to synchronise. The screens of these applications change regularly: if a description is out of date, please [tell us](https://github.com/Myddleware/myddleware-docs/issues).
 
 ## Act-On
 
-Myddleware can write data into Act-On modules.
+Myddleware can send data to the lists of Act-On and to their contacts.
 
-To connect Act-On to Myddleware, you need :
+You need your user, your password, your client ID and your client secret.
 
-- your User (login)
-- your Password
-- your Client ID
-- your Client Secret
-
-![Act-On connector credentials Myddleware form](images/credentials/act-on_connector_credentials.png)
+![Act-On connector](images/credentials/act-on_connector_credentials.png)
 
 ## Airtable
 
-Airtable modules are entirely custom and Myddleware is able to read, write & delete data in any Airtable base.
-For Myddleware to be able to connect to your Airtable application, you need to provide the following:
+Myddleware can read, send and delete the records of any Airtable base.
 
-- your project ID (Airtable base)
-- your API key / token
+![Airtable connector](images/credentials/airtable_connector_credentials.png)
 
-![Airtable connector credentials Myddleware form](images/credentials/airtable_connector_credentials.png)
+- **Project ID**: the ID of your base. It starts with `app` and is in the address of the page when the base is open.
 
-To get your project (base) ID, you can obtain it from many ways. For example, by clicking on your
-base's logo and accessing it, it will then be displayed in your URL.
+  ![ID of the base in the address](images/credentials/airtable_app_id_url.png)
 
-![Airtable](images/credentials/airtable_app_id_url.png)
-
-Or, from your base, you can access the API documentation of that specific base by clicking on the ``Help`` icon, which will
-open a sidebar menu. Scroll down to ``ÀPI documentation``. This will open a new page with the API documentation for this
-particular base and you will find the ``project's base ID`` at the top.
-
-![Airtable help menu](images/credentials/airtable_help_menu.png)
-
-![Airtable base API documentation](images/credentials/airtable_app_id_api_doc.png)
-
-To get your ``API key``, login to Airtable and go to your [account](https://airtable.com/account).
-
-![Airtable connector credentials Myddleware form](images/credentials/airtable_api_key.png)
+- **API key**: a [personal access token](https://airtable.com/create/tokens). The former API keys no longer work. Give the token access to your base, and to its data and its structure.
 
 ## Brevo
 
-Myddleware is able to read the following modules :
+| Module | Source | Target |
+|--------|:------:|:------:|
+| Contacts | ✔ | ✔ |
+| Transactional emails | ✔ | – |
+| Transactional email activity | ✔ | – |
 
-| Module                        | Source | Target |
-|-------------------------------|--------|--------|
-| Contacts                      | Yes    | Yes    |
-| Transactional emails          | Yes    | Yes    |
-| Transactional email activity  | Yes    | Yes    |
+You need your login (your email) and an API key. Create the key in [SMTP & API](https://app.brevo.com/settings/keys/api).
 
-
-To create a Brevo connector, you need to provide the following information:
-
-- login (your email address)
-- API key
-
-![Brevo connector credentials Myddleware form](images/credentials/sendinblue_connector_credentials.png)
-
-#### Where to find your API key?
-
-You can get your Brevo API key by going to the user menu, then go to ``SMTP & API`` or directly to https://app.brevo.com/settings/keys/api.
+![Brevo connector](images/credentials/sendinblue_connector_credentials.png)
 
 ## ERPNext
 
-Myddleware can read and write all ERPNext modules, even the custom ones.
+Myddleware can read and send all the modules, including your own.
 
-To connect ERPNext to Myddleware, you need :
+You need your URL, your user and your password.
 
-- your username
-- your password
-- your URL
+![ERPNext connector](images/credentials/erpnext_connector_credentials.png)
 
-![ERPNext connector credentials Myddleware form](images/credentials/erpnext_connector_credentials.png)
+## Eventbrite
 
-## Facebook
+| Module | Source | Target |
+|--------|:------:|:------:|
+| Events | ✔ | ✔ |
+| Attendees | ✔ | – |
 
-Here is the list of available modules in source (reading) and target (writing) :
+- **Token**: the private token of your [API key](https://www.eventbrite.com/platform/api-keys).
+- **Organization ID**: optional. Your first organisation is used if it is empty.
 
-| Module                  | Source | Target |
-|-------------------------|--------|--------|
-| Read capture lead form  | Yes    | No     |
+Only the current and future events are read. The attendees are read for the events that aren't over, or that ended less than 30 days ago. You can change this period in the parameters of the rule. Myddleware doesn't publish the events it creates.
 
-To connect a Facebook to Myddleware, you need these parameters :
+## File
 
-- Client ID
-- Client secret
-- User access token
+Myddleware can read CSV files on a server, through SSH. This connector is a source only.
 
-You will find your client ID and client secret in your app.
-You will find your app here, You will be able to create an app if you don't have one. https://developers.facebook.com/apps/
+You need the host, the port, the user, the password and the directory of the files. The PHP extension `ssh2` must be installed.
 
-To get you access token, open the Graph API Explorer : https://developers.facebook.com/tools/explorer
+![File connector](images/credentials/file_connector_credentials.png)
 
-Select your app, user token and add autorisations : ``manage_page`` and ``leads_retrieval`` :
+## HubSpot
 
-Then, copy your token. However, this token will expire in a few hours.
-If you want to extend the life of this token, click on the ``i`` icon  :
-Then click on ``Open in Access Token Tool`` :
-Then click on ``Extend Access Token``.
-Your token will expire in 2 month. After this time you will have to refresh the token in your Myddleware Facebook connector.
+| Module | Source | Target |
+|--------|:------:|:------:|
+| Contacts | ✔ | ✔ |
+| Emails | – | ✔ |
+| Notes | – | ✔ |
+| Calls | – | ✔ |
 
-![Facebook connector credentials Myddleware form](images/credentials/facebook_connector_credentials.png)
-
-## Hubspot
-
-Here is the list of available modules in source (reading) and target (writing) :
-
-
-| Module                                            | Source | Target |
-|---------------------------------------------------|--------|--------|
-| Companies                                         | Yes    | Yes    |
-| Contacts                                          | Yes    | Yes    |
-| Deals                                             | Yes    | Yes    |
-| Engagement  (task, email, meeting, note and call) | Yes    | No     |
-
-To create your hubspot connector, you will need your API key.
-
-> Please, follow this tutorial to get your API key : https://knowledge.hubspot.com/articles/kcs_article/integrations/how-do-i-get-my-hubspot-api-key
-
-![Hubspot connector credentials Myddleware form](images/credentials/hubspot_connector_credentials.png)
+You need the **access token** of a private app. The former API keys no longer work. Follow the [HubSpot documentation](https://developers.hubspot.com/docs/api/private-apps) to create the app, with the permissions to read and write the contacts.
 
 ## Iomad
 
-Iomad is a Moodle-based LMS designed for corporate training. Myddleware can be used as both a source and a target for Iomad.
+Iomad is based on Moodle and offers the same modules. The configuration is described in [Moodle](#moodle).
 
-To connect Iomad to Myddleware, you need :
+You need the URL of your Iomad and a token.
 
-- your Iomad URL
-- your token
-
-You can also optionally provide :
-
-- User custom fields (shortname separated by comma)
-- Course custom fields (shortname separated by comma)
-
-![Iomad connector credentials Myddleware form](images/credentials/iomad_connector_credentials.png)
+![Iomad connector](images/credentials/iomad_connector_credentials.png)
 
 ## Magento
 
-Myddleware is compatible with Magento 2.
+Compatible with Magento 2.
 
-Here is the list of available modules in source (reading) and target (writing) :
+| Module | Source | Target |
+|--------|:------:|:------:|
+| Customers | ✔ | ✔ |
+| Customer addresses | ✔ | – |
+| Orders | ✔ | – |
+| Order lines | ✔ | – |
+| Products | ✔ | – |
 
-| Module                                             | Source | Target |
-|----------------------------------------------------|--------|--------|
-| Customers                                          | Yes    | Yes    |
-| Customer Addresses                                 | Yes    | No     |
-| Orders                                             | Yes    | No     |
+You need the URL of your shop, and the user and password of an administrator.
 
-
-To connect Magento to Myddleware, you need :
-
-- your username
-- your password
-- your shop's URL
-
-!> Use the username and password of a user that has sufficient access rights you need to use Myddleware.
-
-![Magento connector credentials Myddleware form](images/credentials/magento_connector_credentials.png)
+![Magento connector](images/credentials/magento_connector_credentials.png)
 
 ## Mailchimp
 
-Here is the list of available modules in source (reading) and target (writing) :
+| Module | Source | Target |
+|--------|:------:|:------:|
+| Campaigns | – | ✔ |
+| Lists | – | ✔ |
+| List members | – | ✔ |
 
-| Module                           | Source | Target  |
-|----------------------------------|--------|---------|
-| Campaigns                        | No     | Yes     |
-| Lists                            | No     | Yes     |
-| List members                     | No     | Yes     |
+?> This connector is disabled by default in new installations.
 
-Log in to Mailchimp and open your profile page.
+You need an API key. In Mailchimp, open your profile, then **Extras > API keys**.
 
-![Mailchimp profile](images/credentials/mailchimp_homepage.png)
+![API keys page of Mailchimp](images/credentials/mailchimp_api_key.png)
 
-Then, click on ``Extras`` > ``API Keys`` and get your API key from there :
-
-![Mailchimp Extras Tab](images/credentials/mailchimp_api_keys.png)
-
-![Mailchimp API Keys page](images/credentials/mailchimp_api_key.png)
-
-Finally, add this key in your Myddleware connector :
-
-![Mailchimp connector credentials Myddleware form](images/credentials/mailchimp_connector_credentials.png)
+![Mailchimp connector](images/credentials/mailchimp_connector_credentials.png)
 
 ## Microsoft Dynamics
 
-Myddleware supports two distinct Microsoft Dynamics connectors : **Dynamics Business Central** and **Dynamics CRM**. Each requires its own set of credentials.
+There are two connectors. Both can read and send data, and need an application registered in [Microsoft Entra](https://entra.microsoft.com/), with its tenant ID, its client ID and a client secret.
 
-### Dynamics Business Central
+**Dynamics Business Central** also needs the name of the environment, for example `production`.
 
-Myddleware can be used as both a source and a target for Microsoft Dynamics Business Central.
+![Dynamics Business Central connector](images/credentials/dynamics_business_connector_credentials.png)
 
-To connect Dynamics Business Central to Myddleware, you need :
+**Dynamics CRM** also needs the URL of your organisation, for example `https://example.crm.dynamics.com`.
 
-- your Tenant ID
-- your Client ID
-- your Client Secret
-- your Environment
-
-![Dynamics Business connector credentials Myddleware form](images/credentials/dynamics_business_connector_credentials.png)
-
-### Dynamics CRM
-
-Myddleware can be used as both a source and a target for Microsoft Dynamics CRM.
-
-To connect Dynamics CRM to Myddleware, you need :
-
-- your Tenant ID
-- your Client ID
-- your Client Secret
-- your Organization URL
-
-![Dynamics CRM connector credentials Myddleware form](images/credentials/dynamics_crm_connector_credentials.png)
+![Dynamics CRM connector](images/credentials/dynamics_crm_connector_credentials.png)
 
 ## Microsoft SQL Server
 
-Myddleware can write and read all tables of your Microsoft SQL database.
+Myddleware can read and write all the tables of your Microsoft SQL database.
 
-To connect a Microsoft SQL database to Myddleware, you need these parameters :
+You need the host, the port, the name of the database, the user and the password. The PHP extension [`pdo_sqlsrv`](https://www.php.net/manual/en/sqlsrv.installation.php) (Windows) or [`pdo_dblib`](https://www.php.net/manual/en/ref.pdo-dblib.php) (Linux) must be installed.
 
-- User
-- Password
-- Host server
-- Database name
-- Database port access
-
-![Microsoft SQL connector credentials Myddleware form](images/credentials/microsoftsql_connector_credentials.png)
-
-
-You need to enable the PDO php module. This page should help you do so : [Installing/Configuring PDO](https://www.php.net/manual/en/pdo.installation.php)
-
-If you installed Myddleware on a Windows server, you need to install the [sqlsrv PDO driver](https://www.php.net/manual/en/sqlsrv.installation.php).
-
-If you installed Myddleware on a Linux server, you need to install the [dblib PDO driver](https://www.php.net/manual/en/ref.pdo-dblib.php).
+![Microsoft SQL Server connector](images/credentials/microsoftsql_connector_credentials.png)
 
 ## Moodle
 
-### Module list
+| Module | Source | Target |
+|--------|:------:|:------:|
+| Users | ✔ | ✔ |
+| Courses | ✔ | ✔ |
+| Groups | ✔ | ✔ |
+| Group members | ✔ | ✔ |
+| Enrolments | ✔ | ✔ |
+| Unenrolments | – | ✔ |
+| Notes | – | ✔ |
+| User preferences | – | ✔ |
+| Course completion, activity completion, completion percentage | ✔ | – |
+| Last access to the courses | ✔ | – |
+| Competencies | ✔ | – |
+| Grades and quiz attempts | ✔ | – |
 
-Here is the list of available modules in source (reading) and target (writing) :
+You need the URL of your Moodle and a token. Before you create the token, install the Myddleware plugin and create a dedicated user, as described below.
 
-| Module                         | Source | Target |
-|--------------------------------|--------|--------|
-| Courses                        | Yes    | Yes    |
-| Users                          | Yes    | Yes    |
-| Group members                  | No     | Yes    |
-| Groups                         | No     | Yes    |
-| Enrollment                     | Yes    | Yes    |
-| Unenrollment                   | No     | Yes    |
-| Notes                          | No     | Yes    |
-| Courses completion             | Yes    | No     |
-| Activities completion          | Yes    | No     |
-| Courses last access            | Yes    | No     |
-| Competencies module completion | Yes    | No     |
-| User competencies              | Yes    | No     |
-| User grades                    | Yes    | No     |
+If you use custom fields for the users or the courses, enter their short names in the connector, separated by commas.
 
+### 1. Install the plugin
 
+The [Myddleware plugin](https://moodle.org/plugins/local_myddleware) contains the web services used by Myddleware. This video shows the whole configuration:
 
-### Install the plugin Myddleware in Moodle.
+<video src="file/tuto_moodle_new.mp4" width="800" controls></video>
 
-<video src="file/tuto_moodle_new.mp4" width="800"  controls></video>
+1. Download the plugin.
+2. In Moodle, open **Site administration > Plugins > Install plugins**.
 
-[![YouTube Channel Views](https://img.shields.io/youtube/channel/views/UCxI0ziSiRXXTqQ-XfFJr7-w?style=social)](https://www.youtube.com/channel/UCxI0ziSiRXXTqQ-XfFJr7-w)
+   ![Install plugins](images/moodle/install_plugins.png)
 
-[Link for the moodle plugin](https://moodle.org/plugins/local_myddleware)
+3. Select the archive and install it.
 
-[Link for the location of the xml file](https://github.com/Myddleware/moodle-local_myddleware/blob/main/role/myddleware_moodle_role_2.2.xml)
+   ![Choose the archive](images/moodle/choose_file.png)
 
-Go to the administration of the site and then ``Plugins`` and ``Install plugins``
+4. Click on **Continue** until the page **Upgrade Moodle database now**, then confirm.
 
-![Install plugins](images/moodle/install_plugins.png)
+   ![Upgrade the Moodle database](images/moodle/upgrade_database_moodle.png)
 
-Then you can choose to install it from Moodle plugins directory if you Moodle instance is registered or you can install it from the archive that you can [download it here](https://moodle.org/plugins/local_myddleware)
+### 2. Enable the web services
 
-![Choose file](images/moodle/choose_file.png)
+1. Open **Site administration > Server > Web services > Overview**.
 
-> This plugin contains several custom webservice functions required by Myddleware.
+   ![Overview of the web services](images/moodle/overview.png)
 
-Then click on ``Continue`` :
+2. Click on **Enable web services**, check the box and save.
+3. Click on **Enable protocols** and enable **REST**.
 
-![Continue](images/moodle/continue_1.png)
+   ![Enable the REST protocol](images/moodle/enable_protocols.png)
 
-Click again on ``Continue`` :
+### 3. Create the user and the role
 
-![Continue](images/moodle/continue_2.png)
+1. Open **Site administration > Users > Add a new user**. Create a user for Myddleware, with the authentication method **Web services authentication**. No password is needed.
 
-Then click on ``Upgrade Moodle database now`` :
+   ![Create the user](images/moodle/create_user_role.png)
 
-![Upgrade database moodle](images/moodle/upgrade_database_moodle.png)
+2. Download the [Myddleware role](https://github.com/Myddleware/moodle-local_myddleware/tree/main/role) with the highest version number.
+3. Open **Site administration > Users > Permissions > Define roles** and click on **Add a new role**.
 
-Then click on ``Continue`` :
+   ![Add a role](images/moodle/add_role.png)
 
-![Upgrade new version](images/moodle/upgrade_new_version.png)
+4. Select the XML file, click on **Continue**, then on **Create this role** at the bottom of the page.
 
-### Enable web services
+   ![Import the role](images/moodle/add_role_xml.png)
 
-Go to ``Site administration`` and then ``Server Web services`` and ``Overview``
+5. Open **Site administration > Users > Permissions > Assign system roles**, click on **Myddleware** and add your user.
 
-![Overview](images/moodle/overview.png)
+   ![Assign the role to the user](images/moodle/myddleware_system.png)
 
-In the overview page, click on ``Enable web services`` and check the box :
+### 4. Create the token
 
-![Enable web services](images/moodle/enable_web_service.png)
+1. Open **Site administration > Server > Web services > External services** and click on **Authorised users** on the Myddleware line.
 
-In the overview page, click on ``Enable protocols`` and enable the REST one :
+   ![External services](images/moodle/external_service.png)
 
-![Enable protocols](images/moodle/enable_protocols.png)
+2. Add your user. No missing capability must be displayed at the bottom of the page.
 
-In the overview, you should have ``Yes`` and ``REST``, then click on ``Create a specific user`` to create a user for Myddleware :
+   ![Authorise the user](images/moodle/select_myddleware.png)
 
-![Create a specific use](images/moodle/create_specific_use.png)
+3. Open **Site administration > Server > Web services > Manage tokens** and create a token, with the user and the service of Myddleware.
 
-### Create user and role
+   ![Create the token](images/moodle/create_token.png)
 
-Create a new user, click on ``Site administration`` and then  ``Users`` and ``Add new user``
+4. Copy the token.
 
-![Create user](images/moodle/create_user.png)
+### 5. Create the connector
 
-> Create the user that the web service will use, set an username, first name, surname, email address and set web service authentication. No need to set a password :
+In Myddleware, enter the URL of your Moodle and the token.
 
-![Create user and role](images/moodle/create_user_role.png)
+![Moodle connector](images/moodle/finally.png)
 
-Then import Myddleware' s role in Go to ``Site administration`` -> ``Users`` -> ``Permissions`` -> ``Define roles`` :
-
-![import Myddleware](images/moodle/import_myddleware.png)
-
-Then click on ``Add a new role`` :
-
-![Add role](images/moodle/add_role.png)
-
-Download Myddleware's role <a href="file/myddleware_moodle_role_1.4.xml" download>here</a>.
-
-Add the xml file here and click on ``Continue``:
-
-![Add role](images/moodle/add_role_xml.png)
-
-Then go to the bottom of the page and click on ``Create this role`` :
-
-![Create this role](images/moodle/create_this_role.png)
-
-Assign this role to the user you have created. Go to ``Site administration`` -> ``Users`` -> ``Permissions`` -> ``Assign system roles``
-
-![Assign role](images/moodle/assign_role.png)
-
-> Click on ``Myddleware`` :
-
-![Myddleware](images/moodle/myddleware.png)
-
-Then select Myddleware 's user and add it to the left column :
-
-![Myddleware system](images/moodle/myddleware_system.png)
-
-### Authorised users
-
-Go to Site administration -> Server -> Web services -> External services
-
-![Moodle token](images/moodle/moodle_token.png)
-
-Click on ``Authorised users`` :
-
-![External service](images/moodle/external_service.png)
-
-Then select Myddleware's user and add it to the left column :
-
-![Select myddleware](images/moodle/select_myddleware.png)
-
-
-> You shouldn't have any missing capacity at the bottom of the page.
-
-Go to Site administration -> Server -> Web services -> Manage tokens
-
-![Manage token](images/moodle/manage_token.png)
-
-Select Myddleware 's user and Myddleware service, then click on Save Changes :
-
-![Create token](images/moodle/create_token.png)
-
-Then copy your token :
-
-![Copy token](images/moodle/copy_token.png)
-
-### Generate Moodle's token
-
-Finally, you can create your Moodle Myddleware connector by filling in your Moodle URL and your token :
-
-![Finally](images/moodle/finally.png)
-
-### Synchronize data between Prestashop and Moodle using Myddleware
+### Video: PrestaShop to Moodle
 
 <video src="file/moodle_prestashop.mp4" width="800"  controls></video>
 
-### Synchronize data between Salesforce and Moodle using Myddleware
+### Video: Salesforce to Moodle
 
 <video src="file/tuto_moodle_salesforce.mp4" width="800"  controls></video>
 
-[![YouTube Channel Views](https://img.shields.io/youtube/channel/views/UCxI0ziSiRXXTqQ-XfFJr7-w?style=social)](https://www.youtube.com/channel/UCxI0ziSiRXXTqQ-XfFJr7-w)
-
 ## MySQL
 
-Myddleware can write and read all table of your MySQL database.
+Myddleware can read and write all the tables of your MySQL database.
 
-To connect a MySQL database to Myddleware, you need these parameters :
+You need the host, the port, the name of the database, the user and the password. The usual port is 3306.
 
-- User
-- Password
-- Host server
-- Database name
-- Database port access
-
-![MySQL connector credentials Myddleware form](images/credentials/mysql_connector_credentials.png)
-
-Myddleware uses the MySQL PDO driver.
-
-You need to enable the PDO PHP module.
-This manual should help you : [Installing/Configuring PDO](https://www.php.net/manual/en/pdo.installation.php)
+![MySQL connector](images/credentials/mysql_connector_credentials.png)
 
 ## OracleDB
 
-![Oracle connector credentials Myddleware form](images/credentials/oracle_connector_credentials.png)
+Myddleware can read and write all the tables of your Oracle database.
+
+You need the host, the port, the name of the database, the user and the password. The PHP extension [`pdo_oci`](https://www.php.net/manual/en/ref.pdo-oci.php) must be installed.
+
+![OracleDB connector](images/credentials/oracle_connector_credentials.png)
 
 ## PostgreSQL
 
-![PostgreSQL connector credentials Myddleware form](images/credentials/postgresql_connector_credentials.png)
+Myddleware can read and write all the tables of your PostgreSQL database.
 
-## Prestashop
+You need the host, the port, the name of the database, the user and the password. The PHP extension [`pdo_pgsql`](https://www.php.net/manual/en/ref.pdo-pgsql.php) must be installed.
 
-Every module can be read by Myddleware as a source & target.
+![PostgreSQL connector](images/credentials/postgresql_connector_credentials.png)
 
-It will allow you to create the PrestaShop connector.
+## PrestaShop
 
-To do so, you will need :
+Myddleware can read and send the data of the PrestaShop webservice: customers, addresses, products, orders...
 
-- your shop's URL
-- an API key which you will have to generate yourself
+You need the URL of your shop and a key:
 
-![Prestashop connector credentials Myddleware form](images/credentials/prestashop_connector_credentials.png)
+1. In the back office, open **Advanced Parameters > Webservice**.
+2. Enable the webservice and save.
+3. Add a new key and click on **Generate**.
+4. Select the permissions **View**, **Edit**, **Add** and **Fast view** for the data to synchronise.
+5. Enable the key and save.
 
-### How do you generate your API key?
-
-To generate this key, you should go in the back office of your shop. Go to ``Advanced Settings`` and then ``Webservice``.
-Click on "enable webservice" (save if the webservice was not activated) then click on "Add new webservice key" (black arrow)
-Finally, click on "generate" to generate the key and set the "Status" button to "Yes".
-
-Select the checkboxes "View", "Edit", "Add" and "Fast view" (just like in the example below).
-
-Finally, save and get your API key to create your connector.
+![PrestaShop connector](images/credentials/prestashop_connector_credentials.png)
 
 ## Salesforce
 
-Myddleware can read and write all Salesforce modules, even the custom ones.
+Myddleware can read and send all the objects, including your own. There are two connectors:
 
-To create your Salesforce connector, you will need the following credentials:
+- **Salesforce** needs your user, your password, your security token, a consumer key and a consumer secret. In **Sandbox**, enter `1` for a test environment, or `0`;
+- **Salesforce V2** needs the URL of your Salesforce, a consumer key and a consumer secret. Use it if you don't want to give a user and a password.
 
-- Your username
-- Your password
-- Your token
-- Your consumer key
-- Your consumer secret
-- Indicate if you are connecting a sandbox or not (0 or 1)
+![Salesforce connector](images/credentials/salesforce_connector_credentials.png)
 
-![Salesforce connector credentials Myddleware form](images/credentials/salesforce_connector_credentials.png)
+### Security token
 
-### Where to find your security token ?
+1. In Salesforce, click on your avatar in the top right corner, then on **Settings**.
+2. Open **My Personal Information > Reset My Security Token**.
+3. Click on **Reset Security Token**. Salesforce sends you the new token by email.
 
-Log in to Salesforce with your username and password.
-1) From the homepage of your account, click on your avatar/profile icon in the top-right corner, then select ``Settings``.
-2) In the left-hand menu, under ``My Personal Information``, click on ``Reset My Security Token``.
-3) Finally, click on ``Reset my security token`` (it will be sent by email).
+![Reset the security token](images/credentials/salesforce_lightning_token.png)
 
-![Salesforce Reset Security Token navigation](images/credentials/salesforce_lightning_token.png)
+### Consumer key and consumer secret
 
-### Consumer Key and Consumer Secret
+1. In **Setup**, open **Platform Tools > Apps > App Manager** and click on **New Connected App**.
 
-You need to create an app.
+   ![App Manager](images/credentials/salesforce_lightning_app_manager.png)
 
-1) To do so, click on your name, then on ``Setup``.
+2. Enter a name and an email, then check **Enable OAuth Settings**.
+3. In **Callback URL**, enter the URL of your Salesforce.
+4. Add **Full access** to the selected scopes, then save.
 
-2) Then, on the left-hand side, go to the ``Platform Tools`` section, then click on ``Apps``, then ``App Manager``.
+   ![Settings of the connected app](images/credentials/salesforce_create_connected_app_form.png)
 
-3) Create a connected app by clicking on ``New Connected App`` in the top-right corner of the App Manager screen.
+5. For the connector **Salesforce V2**, also enable the **Client Credentials Flow** and choose the user that runs it.
+6. On the page of the app, click on **Manage Consumer Details** and enter the code received by email.
 
-![Salesforce Create an App navigation](images/credentials/salesforce_lightning_app_manager.png)
+   ![Page of the connected app](images/credentials/salesforce_app_detail.png)
 
-1) Input your App's name, API name and email address.
-2) Then, enable OAuth Settings by clicking on the checkbox.
-3) Insert your Salesforce URL in the ``Callback URL`` section.
-4) Then, select ``Full access`` by double-clicking on it.
-5) Click on the small arrow on the right
-6) The selected `` Full access`` scope should now have moved to the ``Selected OAuth Scopes`` box.
-7) Save.
+7. Copy the consumer key and the consumer secret.
 
-![Salesforce New Connected App form](images/credentials/salesforce_create_connected_app_form.png)
-
-Click on ``Continue``. You will be redirected to the presentation page of your app.
-
-To get your Consumer Key & Consumer Secret, you will then need to click on the ``Manage Consumer Details`` button.
-At this stage, 2-factor authentication will require a code, which will have been sent to you via email. Insert this code.
-
-![Salesforce New Connected App form](images/credentials/salesforce_app_detail.png)
-
-You will then be redirected to the Consumer Key & Secret page.
-Here, you'll find your ``Consumer Key`` and ``Consumer Secret`` which you can now copy & paste into the Myddleware credentials form.
-
-![Salesforce New Connected App form](images/credentials/salesforce_consumer_key.png)
-
-## SAP CRM
-
-The SAP CRM connector can only be installed by our team.
-
-To know more about this connector, please fill in [this contact form](http://www.myddleware.com/contact-us).
-
-![SAPCRM connector credentials Myddleware form](images/credentials/sapcrm_connector_credentials.png)
+   ![Consumer key and secret](images/credentials/salesforce_consumer_key.png)
 
 ## SugarCRM
 
-Myddleware is compatible with SugarCRM CE and SugarCRM PRO v6.2 and upper versions.
+Myddleware can read and send all the modules, including your own, with SugarCRM 6.2 and above.
 
-Myddleware can read and write all SugarCRM modules, even the custom ones.
+You need your URL, your user and your password. The user must have the rights to read and edit the modules.
 
-To connect SugarCRM to Myddleware, you need :
-
-- your username
-- your password
-- your URL
-
-![SugarCRM connector credentials Myddleware form](images/credentials/sugarcrm_connector_credentials.png)
-
-> Tip: Use the username and password of a user with sufficient access control privileges to make the rules, write access, read, edit.
+![SugarCRM connector](images/credentials/sugarcrm_connector_credentials.png)
 
 ## SuiteCRM
 
-Myddleware can read and write in all SuiteCRM modules, even the custom ones.
+Myddleware can read and send all the modules, including your own. There are two connectors:
 
+- **SuiteCRM** needs your URL, your user and your password;
 
-To connect SuiteCRM to Myddleware, you need:
+  ![SuiteCRM connector](images/credentials/suitecrm_connector_credentials.png)
 
-- your username
-- your password
-- your URL
-
-![SuiteCRM login form](images/credentials/suitecrm_login_form.png)
-
-![SuiteCRM connector credentials Myddleware form](images/credentials/suitecrm_connector_credentials.png)
+- **SuiteCRM 8** needs your URL, a client ID and a client secret. Create them in the administration of SuiteCRM, in **OAuth2 Clients and Tokens**, with the type *Client Credentials*.
 
 ## Vtiger
 
-Myddleware can read and write into all Vtiger modules, even the custom ones.
+Myddleware can read and send all the modules, including your own.
 
-To connect Vtiger to Myddleware, you need
-- your username
-- your access key
-- your URL
+You need your URL, your user and your access key. To find the key, open the user menu, then **My Preferences**. It is at the bottom of the page.
 
-![Vtiger connector credentials Myddleware form](images/credentials/vtiger_connector_credentials.png)
+![Access key in Vtiger](images/credentials/vtiger_access_key.png)
 
-To get your access key, click on the user menu in the top right corner, then click on ``My preferences``, scroll down,
-your ``Access Key`` should be at the bottom.
-
-![Vtiger Access Key location](images/credentials/vtiger_access_key.png)
+![Vtiger connector](images/credentials/vtiger_connector_credentials.png)
 
 ## Yousign
 
-Yousign is a digital signature platform. Myddleware can read and write data in Yousign.
+Myddleware can read the data of Yousign, the electronic signature platform: procedures, members, files and users. This connector is a source only.
 
-To connect Yousign to Myddleware, you need :
+You need an API key. In **Sandbox**, enter `1` for a test environment, or `0`.
 
-- your API key
-- indicate if you are connecting a sandbox or not (1 if yes, 0 if not)
+![Yousign connector](images/credentials/yousign_connector_credentials.png)
 
-![Yousign connector credentials Myddleware form](images/credentials/yousign_connector_credentials.png)
+## Zoom
+
+This connector is a source only.
+
+| Module | Read by the API | Read by webhook |
+|--------|:---------------:|:---------------:|
+| Meetings, webinars | ✔ (by creation date) | ✔ |
+| Meeting invitees | ✔ | – |
+| Meeting participants, webinar participants | – | ✔ |
+| Meeting events, webinar events | – | ✔ |
+
+**Create the app**
+
+1. On the [Zoom Marketplace](https://marketplace.zoom.us/), click on **Develop > Build App** and choose **Server-to-Server OAuth**.
+2. Copy the **Account ID**, the **Client ID** and the **Client Secret** in the Myddleware connector.
+3. Add the scopes to read the meetings and, if you need them, the webinars.
+4. Activate the app.
+
+**Configure the webhook**, to follow the participants and the events:
+
+1. In the app, open **Feature** and copy the **Secret Token** in the field *Webhook secret token* of the connector. Save the connector.
+2. Display the [URL of the webhook](advanced_usage.md?id=configure-a-webhook).
+3. In Zoom, add an event subscription with this URL, then click on **Validate**.
+4. Select the events: created, updated, deleted, started, ended, participant joined and participant left.
+5. In the parameters of your rule, set **Read data from webhooks** to **Yes**.
 
 ## Zuora
 
-Myddleware can read and write in all Zuora modules.
+Myddleware can read and send all the modules.
 
-To create a Zuora connector, you will need:
+You need your user, your password and the [WSDL file](https://knowledgecenter.zuora.com/DC_Developers/G_SOAP_API/AB_Getting_started_with_the__SOAP_API/B_Zuora_WSDL) of your Zuora. In **Sandbox**, enter `1` for a test environment, or `0`.
 
-- Your username
-- Your password
-- WSDL file that you need to download. You will find more information about WSDL [here](https://knowledgecenter.zuora.com/DC_Developers/G_SOAP_API/AB_Getting_started_with_the__SOAP_API/B_Zuora_WSDL)
-- Finally, if you're connecting to a sandbox, please write ``1`` or ``0`` if you're connecting a production environment
-
-![Zuora connector credentials Myddleware form](images/credentials/zuora_connector_credentials.png)
+![Zuora connector](images/credentials/zuora_connector_credentials.png)

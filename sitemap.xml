@@ -5,7 +5,23 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://myddleware.github.io/myddleware-docs/#/upgrade</loc>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://myddleware.github.io/myddleware-docs/#/installation</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://myddleware.github.io/myddleware-docs/#/whats_new</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://myddleware.github.io/myddleware-docs/#/basic_usage</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://myddleware.github.io/myddleware-docs/#/formulas</loc>
     <priority>0.9</priority>
   </url>
   <url>
@@ -25,11 +41,19 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://myddleware.github.io/myddleware-docs/#/api</loc>
+    <loc>https://myddleware.github.io/myddleware-docs/#/admin_tasks</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://myddleware.github.io/myddleware-docs/#/admin_tasks</loc>
+    <loc>https://myddleware.github.io/myddleware-docs/#/cron_jobs</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://myddleware.github.io/myddleware-docs/#/commands</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://myddleware.github.io/myddleware-docs/#/api</loc>
     <priority>0.7</priority>
   </url>
   <url>
@@ -37,11 +61,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://myddleware.github.io/myddleware-docs/#/cron_jobs</loc>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://myddleware.github.io/myddleware-docs/#/smtp</loc>
-    <priority>0.6</priority>
+    <priority>0.5</priority>
   </url>
 </urlset>
