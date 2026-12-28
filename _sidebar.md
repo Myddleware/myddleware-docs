@@ -1,13 +1,26 @@
 <!-- docs/_sidebar.md -->
 
-* [Myddleware](/)
-* [Basic Usage](basic_usage.md)
-* [Advanced Usage](advanced_usage.md)
-* [Admin Tasks](admin_tasks.md)
-* [Email notifications (SMTP)](smtp.md)
-* [Job scheduler & cron tasks](cron_jobs.md)
-* [Myddleware API](api.md)
-* [Developer's Guide](dev_guide.md)
-* [Connectors](connectors_credentials.md)
-* [Website](https://www.myddleware.com)
-* [Contact Us](https://www.myddleware.com/contact-us)
+* [Home](/)
+* **Get started**
+  * [What's new in 4.5](whats_new.md)
+  * [Requirements](requirements.md)
+  * [Installation](installation.md)
+  * [Upgrade to 4.5](upgrade.md)
+* **Use Myddleware**
+  * [Basic usage](basic_usage.md)
+  * [Formulas](formulas.md)
+  * [Advanced usage](advanced_usage.md)
+* **Connectors**
+  * [List of connectors](connectors.md)
+  * [Credentials](connectors_credentials.md)
+* **Administration**
+  * [Users and settings](admin_tasks.md)
+  * [Scheduled tasks](cron_jobs.md)
+  * [Email notifications](smtp.md)
+  * [Commands](commands.md)
+* **Developers**
+  * [API](api.md)
+  * [Developer's guide](dev_guide.md)
+* **Myddleware**
+  * [Website](https://www.myddleware.com)
+  * [Contact us](https://www.myddleware.com/#contact)

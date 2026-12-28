@@ -1,191 +1,141 @@
-# Automations : cron tasks & job scheduler
+# Scheduled tasks
 
-## Handling transfers in error
+Active rules only run automatically if the server starts Myddleware at regular intervals. This page explains how to configure it, and which tasks to schedule.
 
-Data transfers (also called documents) can be rejected for different reasons :
+## Configure the server
 
-- The target application isn’t available (e.g. server error)
-- Invalid data from the source application (e.g. invalid email format)
-- A related document was also rejected, a queue has therefore been created
+<!-- tabs:start -->
 
-A rejected data transfer can be automatically reloaded using the **rerunerror** job (see *Scheduled tasks*). 
-It can also be manually reloaded by clicking on «Reload» :
+#### **Linux**
 
-![Reload document in error](images/reload_document.png)
-
-It is also possible to cancel a data transfer.
-
-Finally, you can modify a document in Myddleware by clicking on the field containing the invalid data. 
-However, it is always recommended to modify invalid data directly from within your source application.
-
-![Modify document data](images/change_document.png)
-
-Then, you can reload the document to send it to your target application.
-
-## Schedule tasks using the job scheduler
-
-Myddleware can work with background tasks to sync your data, send notifications, clean data, and more.
-
-If you wish to carry out any of these actions, you will need to set up a background task using the crontab for Linux, or Windows' task scheduler.
-
-Before creating this task, you need to make sure your configuration is right. Open a command shell and run the following command in the root directory of your Myddleware instance:
+Open the crontab of the user of your web server:
 
 ```bash
-symfony check:requirements
+sudo crontab -u www-data -e
 ```
-![Symfony check requirements command](images/symfony_check_requirements_command.png)
 
-From there, unless everything is OK, follow the instructions returned from the command line. There could potentially be a missing PHP extension or
-file permissions to be updated. 
-
-
-Now, all you need to do is set up the “jobScheduler” scheduled task that will launch all the other Myddleware tasks:
+Add these lines, with the path of your Myddleware:
 
 ```bash
-php bin/console myddleware:cronrun --env=background
+# Run all the active rules every 5 minutes
+*/5 * * * * cd /var/www/html/myddleware && php bin/console myddleware:synchro ALL --env=background
+
+# Reload the errors: every hour, then once a day for the oldest ones
+0 * * * * cd /var/www/html/myddleware && php bin/console myddleware:rerunerror 100 5 --env=background
+0 0 * * * cd /var/www/html/myddleware && php bin/console myddleware:rerunerror 100 10 --env=background
+
+# Close the interrupted tasks once a day
+0 0 * * * cd /var/www/html/myddleware && php bin/console myddleware:checkjob --env=background
 ```
 
-This jobScheduler task will read the JobScheduler table and start the tasks according to the parameters of this table. You can manage this table directly from Myddleware
+#### **Windows**
 
-### Setting up your  own scheduled tasks directly from the Myddleware interface
+In the Task Scheduler, create a task that repeats every 5 minutes, with this action:
 
-On your Myddleware interface you can create your own scheduled tasks. To access the page where you can do this, click on your username at the
-top and select  ```jobscheduler``` :
+| Field | Value |
+|-------|-------|
+| Program | `C:\php\php.exe` |
+| Arguments | `bin/console myddleware:synchro ALL --env=background` |
+| Start in | `C:\path\to\myddleware` |
 
-![Accessing job scheduler view via the user menu](images/basic_usage/jobscheduler_1.png)
+Create other tasks in the same way for the commands below.
 
-Here, you will find a list of all your scheduled tasks, including Myddleware's default tasks (see **Default Myddleware background jobs** below),
-with the possibility to modify or delete a task via the **Action** column.
+#### **Docker**
 
-![Jobscheduler list view](images/basic_usage/jobscheduler_2.png)
+Add the line to the crontab of the **host**:
 
+```bash
+*/5 * * * * cd /path/to/myddleware && docker compose exec -T myddleware php bin/console myddleware:synchro ALL --env=background
+```
 
-To create a new task, click the **New command** button. You will then be redirected to the command creation page:
+#### **Premium**
 
-![Jobscheduler - create a task](images/basic_usage/jobscheduler_create.png)
+With Myddleware Premium, the tasks are managed from the interface. The server only needs one line:
 
-Here, you will first have to select the type of command you want to create, depending on your choice there will be different parameters to fill in.
+```bash
+* * * * * cd /var/www/html/myddleware && php bin/console myddleware:cronrun --env=background
+```
 
-We would like to particularly draw your attention to the following columns:
+Then click on **Crontab** in the administration menu to add, change or disable the tasks.
 
-| Column name | Description                                                                                                                                                                                      | 
-|-------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Period      | time interval corresponding to the frequency of execution of this task. Caution: The frequency of the scheduled task must be greater than or equal to the frequency entered in the period field. |
-| Job order   | order in which the tasks will be executed. The tasks with the smallest order will be executed first.                                                                                             |
-| Active      | allows you to enable/disable a scheduled task.                                                                                                                                                   |
+![List of the scheduled tasks](images/basic_usage/crontan_list.PNG)
 
-We will detail the different tasks in the following chapters that will enable you to fill the other columns.
+The period uses the crontab format: minute, hour, day of the month, month, day of the week. [Crontab guru](https://crontab.guru/) helps you write it.
 
-### Setting up a crontab inside the Myddleware interface
+<!-- tabs:end -->
 
-Just like with the job scheduler, you can use crontab to schedule tasks directly via Myddleware. To do so, click again on your username, then click on ```Crontab```.
+Check the version of PHP used by the scheduled task: it must be 8.4 or above. If needed, write the full path, for example `/usr/bin/php8.4`.
 
-![Crontab list](images/basic_usage/crontan_list.PNG)
+Without Premium, Myddleware runs one task at a time. If a task is still running when the next one starts, the new one stops.
 
-| Column name      | Description                                                                                                                                                                                                                                                                                                                                                                       | 
-|------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Command          | your command's name                                                                                                                                                                                                                                                                                                                                                               |
-| Period           | just like the job scheduler, period is a time interval corresponding to the when your task will be executed. <br/> Here on the other hand the syntax to use is very precise. <br/> Example : */5* ** * <br/> in order of writing:  minute(0-59), hour (0-23), day of the month(1-31), month(1-12), day of the week(0-6) (Sunday to Saturday => 7 is also Sunday on some systems). |
-| Arguments        |                                                                                                                                                                                                                                                                                                                                                                                   |
-| Description      |                                                                                                                                                                                                                                                                                                                                                                                   |
-| Running instance |                                                                                                                                                                                                                                                                                                                                                                                   |
-| Max instance     |                                                                                                                                                                                                                                                                                                                                                                                   |
-| Number           |                                                                                                                                                                                                                                                                                                                                                                                   |
+## Useful tasks
 
-Here you will find a table with all your periodic tasks, to create a new command click on the ```Create crontab``` button
+### Synchronisation
 
-![Crontab list](images/basic_usage/create_crontab.PNG)
+```bash
+php bin/console myddleware:synchro ALL --env=background
+```
 
-To help you generate your own crontabs with the appropriate syntax, you can use either of the following tools : 
-
-- [Crontab guru](https://crontab.guru/) 
-- [Crontab Generator](https://crontab-generator.org/)
-
-For further info & help about crontabs, we suggest you check out [this tutorial by Hostinger](https://www.hostinger.com/tutorials/cron-job) and the [shapecode/cron-bundle](https://github.com/shapecode/cron-bundle) Github repository, which is the bundle we used to create our cron task scheduler.
-
-
-## Default Myddleware background jobs
-
-### Data Synchronization
-
-The ```synchro``` program will allow you to synchronize your data by either executing a specific rule or all active rules at the same time :
-
-![Synchro task view](images/task_synchro.png)
-
-| Command | Parameter 1                                   |
-|---------|-----------------------------------------------|
-| synchro | Select all active rules or a specific rule.   |
-
-Only active rules will be available in the list:
-
-![Active rules list](images/active_rules_new.png)
+Runs all the active rules, in the right order. To run only some of them, replace `ALL` with their IDs, separated by commas.
 
 ### Reloading errors
 
-The ````rerunerror```` scheduled task reloads transfers in error automatically.
+```bash
+php bin/console myddleware:rerunerror 100 5 --env=background
+```
 
-![Rerun errors task](images/task_rerunerror.png)
+Reloads the documents in error. The first number is the maximum number of documents to reload. The second one is the maximum number of attempts: documents already tried more than 5 times are ignored.
 
+We recommend two tasks, as in the example above: a frequent one with few attempts, and a daily one with more attempts.
 
-| Command | Parameter 1                                                          | Parameter 2                                             |
-|---------|----------------------------------------------------------------------|---------------------------------------------------------|
-| rerunerror | the maximum number of documents that the job will attempt to reload. | the maximum number of times a document will be reloaded |
+### Notifications
 
-In the above example, we have configured 2 tasks which will attempt to reload documents in error:
+```bash
+php bin/console myddleware:notification alert --env=background
+php bin/console myddleware:notification ALL --env=background
+```
 
-- The first takes 100 maximum data transfers once per hour (60 minutes). This job will only take data transfers that have been reloaded at most 5 times. 
-- The second takes 100 data transfers maximum once a day (1440 minutes). This job will only take data transfers that have been reloaded a maximum of 10 times.
+`alert` sends an email when a task is blocked. `ALL` sends statistics: the number of documents sent, open, cancelled and in error. The [emails](admin_tasks.md?id=smtp-management) must be configured.
 
+### Clearing old data
 
-### Error notifications
+```bash
+php bin/console myddleware:cleardata --env=background
+```
 
-The ```notification``` scheduled task allows you to send notifications and alerts or statistics via email.
+Reduces the size of the database. This task deletes:
 
-![Notifications task](images/task_notification.png)
+- the content of the documents older than the period chosen in **Data deletion**, in the parameters of each rule. The IDs are kept, because Myddleware needs them to update the records;
+- the logs without importance and the tasks without any document, after 7 days.
 
-| Command | Parameter 1                                                                                                                                                                                                                                                |
-|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| notification | ```alert``` or ```statistics```<br/> If *alert* then the program will send an alert when a scheduled task has been stopped. <br/>If *statistics*, the program will send statistics (number of documents in error, number of documents successfully sent,…) |
+![Data deletion in the parameters of a rule](images/rule_deleting_data.png)
 
+The rules and documents that you delete in the interface stay in the database. To remove those deleted more than 30 days ago:
 
-In the above example, we have configured 2 tasks :
+```bash
+php bin/console myddleware:prunedatabase 30 --env=background
+```
 
-- Every hour, the first task checks whether a scheduled task is blocked. If yes, an email is sent to all your administrators.
-- The second one sends statistics every day.
+### Interrupted tasks
 
-In order for these tasks to run, please make sure you have configured your SMTP parameters (checkout the [**Email notifications configuration**] section(smtp.md)).
+```bash
+php bin/console myddleware:checkjob --env=background
+```
 
-### Data clearing
+Closes the tasks without any activity for 15 minutes.
 
-The ```cleardata``` scheduled task deletes all the empty or expired data in Myddleware.
+## After a server failure
 
-![Clear data task](images/task_cleardata.png)
+If the server stops while a task is running, this task stays open and can block the next ones. The task `checkjob` closes it. To do it yourself:
 
-In the above example, we have configured a task that deletes empty or expired data in Myddleware :
+1. Click on **Tasks > List** and look for a task that started before the failure and is still running.
+2. Open it and click on **Stop task**.
 
-- Empty data corresponds to either of the following :
-  - data transfer logs that carry no important information (all logs except error, new and sent log) and which are 7 days or older 
-  - tasks that have not performed any data transfer and are 7 days or older
-- Expired data corresponds to the documents that have exceeded their expiry date set from inside the rule parameters tab.
+![Stop a task](images/task_stop.png)
 
-![Rule parameters deleting data time config](images/rule_deleting_data.png)
+## Nothing runs?
 
-Once the data has been cleared up, all that remains are the documents' IDs and important logs (document creation, sending and possible errors) :
-
-![Clear data task](images/document_clear.png)
-
-## What to do in case of Myddleware shutdown ?
-
-On some occasions, Myddleware might be interrupted while it is running. For instance, your web server might shut down unexpectedly, or your http service (Apache for example) or MySQL might encounter a problem. 
-Here’s how to make sure that Myddleware restarts properly once your server is restarted.
-
-First, you need to check whether Myddleware had a job in progress when the interruption occurred. To do so, click on the tasks list inside the Myddleware interface and check whether a task is still running.
-Then check whether its start date is before the interruption:
-
-![Tasks list - task is still running](images/task_list.png)
-
-If so, click on the task and then click on the 'stop task' button at the top. Indeed, this task will never stop automatically and will block Myddleware's correct execution until you've stopped it manually.
-
-![Manually stop a running task](images/task_stop.png)
-
-Once the task has been stopped, it will no longer block Myddleware, which will now resume to its usual behaviour.
+- Run the command by hand, with the user of the crontab: the error is displayed.
+- Check that the rules are active, and that their reference date is correct.
+- Look for a blocked task in **Tasks > List**.
+- Read `var/log/background.log`.
